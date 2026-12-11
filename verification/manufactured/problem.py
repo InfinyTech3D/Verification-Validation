@@ -103,28 +103,26 @@ class ManufacturedProblem:
         self.u = self._compile(displacement, [position], (dimensions,))
         # grad u(x)
         self.grad_u = self._compile(gradient, [position], matrix)
+        # grad u_hat
+        unrotated_gradient = unrotated_displacement.jacobian(self.coordinates)
 
         if rotation is None:
             # P = P_law(grad u),  sigma = sigma_law(grad u)
             self._derive_fields_symbolically(material.fpk_stress(gradient), material.cauchy_stress(gradient),
                                              frame_rotation=None)
-        elif constant_rotation:
+        elif constant_rotation and (unrotated_gradient - unrotated_gradient.T).applyfunc(sp.simplify).is_zero_matrix:
             # The stresses of the unrotated problem, turned by R: F = I + grad u = R (I + grad u_hat), so
-            # R^T F - I = grad u_hat.
-            # TODO R is the polar rotation of F only when grad u_hat is symmetric. A non-symmetric
-            # grad u_hat (e.g. Quadratic2D) needs R_p = polar(F) as the frame, as for a varying rotation.
-            # grad u_hat
-            unrotated_gradient = unrotated_displacement.jacobian(self.coordinates)
+            # R^T F - I = grad u_hat. With grad u_hat symmetric, R is the polar rotation of F.
             # P = R P_law(grad u_hat),  sigma = R sigma_law(grad u_hat) R^T
             self._derive_fields_symbolically(
                 rotation * material.fpk_stress(unrotated_gradient),
                 rotation * material.cauchy_stress(unrotated_gradient) * rotation.T,
                 frame_rotation=rotation)
         else:
-            # A varying rotation strains the body:
-            #   F = I + grad u = R (I + grad u_hat) + sum_k (dR/dx_k (X + u_hat)) e_k^T
-            # and R^T F - I is no longer grad u_hat. The frame of the material law is the polar rotation
-            # of F:
+            # R is not the polar rotation of F when:
+            # - R varies: F = I + grad u = R (I + grad u_hat) + sum_k (dR/dx_k (X + u_hat)) e_k^T
+            # - grad u_hat is not symmetric: its skew part is a rotation of its own
+            # The frame of the material law is then the polar rotation of F:
             #   F = R_p U,  R_p a rotation,  U symmetric
             if dimensions == 2:
                 # In 2D the polar rotation is a ratio of the entries of F.
