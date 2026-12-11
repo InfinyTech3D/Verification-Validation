@@ -34,6 +34,7 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import numpy as np
 
 import Sofa.Core
+import Sofa.SofaDeformable
 import Sofa.Simulation
 
 from .metrics import Measurement, METRICS
