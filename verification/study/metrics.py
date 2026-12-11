@@ -31,15 +31,16 @@ class Measurement:
         # The manufactured solution's analytical displacement and gradient, evaluated at those same
         # points.
         self.u_exact = quadrature.sample(manufactured_problem.u)
-        self.grad_exact = manufactured_problem.local_gradient(
-            quadrature.sample(manufactured_problem.grad_u), quadrature.points)
+        grad_exact = quadrature.sample(manufactured_problem.grad_u)
+        local_grad_exact = manufactured_problem.local_gradient(grad_exact, quadrature.points)
+        self.grad_exact = grad_exact if element_rotations is None else local_grad_exact
 
         # u_error/grad_error are what a metric measures.
         # u_exact/grad_exact (not the error) set its noise floor, computed through the same norm
         self.u_error = self.u_h - self.u_exact
         self.grad_error = self.grad_h - self.grad_exact
 
-        self.energy_exact = quadrature.energy(self.grad_exact, manufactured_problem.energy_density)
+        self.energy_exact = quadrature.energy(local_grad_exact, manufactured_problem.energy_density)
 
 
 class Metric(ABC):
