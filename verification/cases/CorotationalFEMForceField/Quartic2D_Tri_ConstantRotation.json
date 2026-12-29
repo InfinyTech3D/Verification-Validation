@@ -2,7 +2,7 @@
   "geometry":    { "type": "Tyre2D", "inner_radius": 0.25, "outer_radius": 0.5 },
   "element":     "tri",
   "material":    { "type": "LinearElastic", "youngModulus": 1e6, "poissonRatio": 0.3 },
-  "forceField":  { "type": "CorotationalFEMForceField", "rotationMethod": "polar_affine" },
+  "forceField":  { "type": "CorotationalFEMForceField", "rotationMethod": "polar_affine", "symmetrizeTangent": false },
   "tractionOn":  { "outer": [1, 1] },
   "solution":    { "type": "Quartic", "amplitude": 0.1 },
   "rotation":    { "angleDegrees": 45.0, "axis": "z" },

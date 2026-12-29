@@ -10,7 +10,7 @@ from dolfinx.fem.petsc import LinearProblem
 from dolfinx.io import gmshio
 from mpi4py import MPI
 
-PETSC_OPTIONS = {'ksp_type': 'preonly', 'pc_type': 'lu'}
+PETSC_OPTIONS = {'ksp_type': 'cg', 'pc_type': 'icc', 'ksp_rtol': 1e-14, 'ksp_max_it': 5000}
 
 
 def build(case):

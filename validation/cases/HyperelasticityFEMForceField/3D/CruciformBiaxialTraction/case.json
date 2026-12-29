@@ -82,5 +82,33 @@
     "mesh":       { "file": "cruciform_tet.msh", "size": 0.0833333333333333, "layers": 2 },
     "load":       { "type": "biaxialTraction", "magnitude": 3.5, "steps": 5 },
     "tolerance":  { "rms": 1e-6 }
+  },
+  "Ogden_hexa": {
+    "geometry":   { "type": "Cruciform", "halfSpan": 1.0, "halfArmWidth": 0.3333333333333333, "thickness": 0.1 },
+    "element":    "hexa",
+    "material":   { "type": "Ogden", "mu": 14.0, "alpha": 4, "kappa": 60.0 },
+    "forceField": { "type": "HyperelasticityFEMForceField" },
+    "solvers": {
+      "integration":  { "type": "StaticEquilibriumIntegrationScheme", "maxNbIterationsNewton": 20,
+                        "residualThreshold": 1e-16, "alwaysAdvanceNewton": true },
+      "linearSolver": { "type": "SparseLDLSolver", "template": "CompressedRowSparseMatrixd" }
+    },
+    "mesh":       { "file": "cruciform_hexa.msh", "size": 0.0833333333333333, "layers": 2 },
+    "load":       { "type": "biaxialTraction", "magnitude": 3.5, "steps": 5 },
+    "tolerance":  { "rms": 1e-6 }
+  },
+  "Ogden_tet": {
+    "geometry":   { "type": "Cruciform", "halfSpan": 1.0, "halfArmWidth": 0.3333333333333333, "thickness": 0.1 },
+    "element":    "tet",
+    "material":   { "type": "Ogden", "mu": 14.0, "alpha": 4, "kappa": 60.0 },
+    "forceField": { "type": "HyperelasticityFEMForceField" },
+    "solvers": {
+      "integration":  { "type": "StaticEquilibriumIntegrationScheme", "maxNbIterationsNewton": 20,
+                        "residualThreshold": 1e-16, "alwaysAdvanceNewton": true },
+      "linearSolver": { "type": "SparseLDLSolver", "template": "CompressedRowSparseMatrixd" }
+    },
+    "mesh":       { "file": "cruciform_tet.msh", "size": 0.0833333333333333, "layers": 2 },
+    "load":       { "type": "biaxialTraction", "magnitude": 3.5, "steps": 5 },
+    "tolerance":  { "rms": 1e-6 }
   }
 }

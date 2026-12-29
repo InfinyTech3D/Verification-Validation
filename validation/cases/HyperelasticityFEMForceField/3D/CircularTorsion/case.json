@@ -40,5 +40,19 @@
     "mesh":       { "file": "beam_tet.msh", "size": 0.03 },
     "load":       { "type": "torque", "magnitude": 0.05, "steps": 5 },
     "tolerance":  { "rms": 1e-6 }
+  },
+  "Ogden_tet": {
+    "geometry":   { "type": "Cylinder", "length": 1.0, "radius": 0.1 },
+    "element":    "tet",
+    "material":   { "type": "Ogden", "mu": 769.230769, "alpha": 4, "kappa": 833.333333 },
+    "forceField": { "type": "HyperelasticityFEMForceField" },
+    "solvers": {
+      "integration":  { "type": "StaticEquilibriumIntegrationScheme", "maxNbIterationsNewton": 20,
+                        "residualThreshold": 1e-16, "alwaysAdvanceNewton": true },
+      "linearSolver": { "type": "SparseLDLSolver", "template": "CompressedRowSparseMatrixd" }
+    },
+    "mesh":       { "file": "beam_tet.msh", "size": 0.03 },
+    "load":       { "type": "torque", "magnitude": 0.05, "steps": 5 },
+    "tolerance":  { "rms": 1e-6 }
   }
 }

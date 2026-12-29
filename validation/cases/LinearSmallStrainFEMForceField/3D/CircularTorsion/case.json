@@ -7,9 +7,16 @@
     "solvers": {
       "integration":  { "type": "StaticEquilibriumIntegrationScheme", "maxNbIterationsNewton": 1,
                         "residualThreshold": 0 },
-      "linearSolver": { "type": "SparseLDLSolver", "template": "CompressedRowSparseMatrixd" }
+      "linearSolver": {
+        "type": "PCGLinearSolver", "iterations": 2000, "tolerance": 1e-30,
+        "system": { "type": "PreconditionedMatrixFreeSystem" },
+        "preconditioner": {
+          "type": "SSORPreconditioner",
+          "system": { "type": "MatrixLinearSystem", "template": "CompressedRowSparseMatrixd" }
+        }
+      }
     },
-    "mesh":       { "file": "beam_tet.msh", "size": 0.03 },
+    "mesh":       { "file": "beam_tet.msh", "size": 0.007 },
     "load":       { "type": "torque", "magnitude": 0.05 },
     "tolerance":  { "rms": 1e-10 },
     "toleranceAnalytic": { "rms": 1e-2 }

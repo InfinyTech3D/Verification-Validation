@@ -85,5 +85,34 @@
     "mesh":       { "resolution": [21, 9, 1] },
     "load":       { "type": "distributedTransverseTraction", "magnitude": 1.0, "steps": 5 },
     "tolerance":  { "rms": 1e-6 }
+  },
+  "Ogden_quad": {
+    "geometry":   { "type": "Beam2D", "length": 1.0, "width": 0.2 },
+    "element":    "quad",
+    "material":   { "type": "Ogden", "mu": 769.230769, "alpha": 4, "kappa": 833.333333 },
+    "forceField": { "type": "HyperelasticityFEMForceField" },
+    "solvers": {
+      "integration":  { "type": "StaticEquilibriumIntegrationScheme", "maxNbIterationsNewton": 20,
+                        "residualThreshold": 1e-16, "alwaysAdvanceNewton": true },
+      "linearSolver": { "type": "SparseLDLSolver", "template": "CompressedRowSparseMatrixd" }
+    },
+    "mesh":       { "resolution": [21, 9, 1] },
+    "load":       { "type": "distributedTransverseTraction", "magnitude": 1.0, "steps": 5 },
+    "tolerance":  { "rms": 1e-6 }
+  },
+  "Ogden_tri": {
+    "geometry":   { "type": "Beam2D", "length": 1.0, "width": 0.2 },
+    "element":    "tri",
+    "swapping":   true,
+    "material":   { "type": "Ogden", "mu": 769.230769, "alpha": 4, "kappa": 833.333333 },
+    "forceField": { "type": "HyperelasticityFEMForceField" },
+    "solvers": {
+      "integration":  { "type": "StaticEquilibriumIntegrationScheme", "maxNbIterationsNewton": 20,
+                        "residualThreshold": 1e-16, "alwaysAdvanceNewton": true },
+      "linearSolver": { "type": "SparseLDLSolver", "template": "CompressedRowSparseMatrixd" }
+    },
+    "mesh":       { "resolution": [21, 9, 1] },
+    "load":       { "type": "distributedTransverseTraction", "magnitude": 1.0, "steps": 5 },
+    "tolerance":  { "rms": 1e-6 }
   }
 }

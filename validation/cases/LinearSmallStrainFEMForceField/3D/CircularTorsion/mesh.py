@@ -21,6 +21,8 @@ def write(case):
 
     gmsh.option.setNumber('Mesh.MeshSizeMax', size)
     gmsh.model.mesh.generate(3)
+    # SOFA's loader takes minutes on a mesh of this size in format 4
+    gmsh.option.setNumber('Mesh.MshFileVersion', 2.2)
     gmsh.write(os.path.join(CASE_DIR, case['mesh']['file']))
     gmsh.finalize()
 
